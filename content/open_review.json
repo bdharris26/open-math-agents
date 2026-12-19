@@ -47446,9 +47446,10 @@
    "pr": 32065,
    "evidence": [
     "https://oeis.org/A034171",
-    "https://oeis.org/A298799"
+    "https://oeis.org/A298799",
+    "https://github.com/lefttosolve2/open-math-agents/issues/162499"
    ],
-   "reason": "Literal disproof of Bala's conjecture at p=7, n=50 (50 = 7*7+1 lies outside the printed exceptions 0<=m<=2). I computed the true failing set for p=7: n == m*7+k (mod 49) with m<=2, 1<=k<=2 (1,2,8,9,15,16,50,51,57,...). For p=13 it is likewise periodic mod p^2. So the exception set is just under-specified (it should be read mod p^2), and n=50 sits exactly in that periodic extension. The corrected congruence is untouched."
+   "reason": "Bala uses offset 1. PR #32065 refutes the printed finite exceptions at p=7, n=50, which lies outside the list but is 1 modulo 49. Excluding the corresponding residue classes would cover that witness, but the failures themselves are not periodic modulo p². For n=50 and 148 the pairs (a(n), a(7n)) modulo 49 are (17,31) and (28,28), and for n=170 and 846 the pairs (a(n), a(13n)) modulo 169 are (159,146) and (104,104)."
   },
   "oeis-a257889": {
    "date": "2026-11-28",
