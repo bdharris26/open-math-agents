@@ -51472,7 +51472,13 @@
   },
   "oeis-a072893": {
    "date": "2026-11-30",
-   "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the refutation is at n = 4, the first index (or inside the initial data) where the entry's conjecture was observed to hold, so the formal sequence/offset/encoding differs from the OEIS one (or an edge case of the printed range is exploited); the conjecture itself is untouched."
+   "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): follow-up check locates the conflict inside the OEIS entry. Lean follows the printed subtraction c(k+1) − c(k) and the worked example for x=6, but the listed seed x=3 cycles through 1,3,2,−1,−3,−2 under that rule. PR #73242 refutes the printed gap claim at n=4 (8 to 9), within the stated range n>2. Reversing the subtraction reproduces the table through 218 with only 2 removed, but it changes the worked example and gives a gap of 12 from 371 to 383.",
+   "pr": 73242,
+   "evidence": [
+    "https://oeis.org/A072893",
+    "https://github.com/lefttosolve2/open-math-agents/pull/73242#issuecomment-7262690979",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163617"
+   ]
   },
   "oeis-a073023": {
    "date": "2026-11-30",
