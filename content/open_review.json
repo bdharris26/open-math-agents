@@ -43096,9 +43096,11 @@
    "date": "2026-11-27",
    "pr": 9279,
    "evidence": [
-    "https://oeis.org/A100682"
+    "https://oeis.org/A100682",
+    "https://oeis.org/A000332",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163723#issuecomment-7421568619"
    ],
-   "reason": "A100682(n) = floor(C(n+3,4)^{1/4}) has offset 0, and Greathouse's comment reads a(n) = floor((n−3/2)/24^{1/4}) except n in {0,1,6,17,2403,5318}. Taken literally in A100682's indexing, as the statement does, the formula fails at almost every n (all n < 6000). The listed exceptions are exactly the n < 6000 where floor(C(n,4)^{1/4}) ≠ floor((n−3/2)/24^{1/4}), so the conjecture is about A000332 indexing, i.e. a(n) = floor((n+3/2)/24^{1/4}) with exceptions n+3 in the list. The disproof (n=2: a(2)=1 vs 0) exploits the shift by 3; the intended conjecture is untouched."
+   "reason": "A100682(k) uses C(k+3,4) with offset 0. PR #9279 refutes the printed estimate at k=2, but that witness vanishes if the estimate and exception list use the falling-binomial index n=k+3 (A000332). Even with this shift, n=634027531 (k=634027528) lies outside Greathouse's list and gives floor(C(n,4)^(1/4)) = 286454272 while floor((n−3/2)/24^(1/4)) = 286454273. This separate counterexample was independently reproduced in #163723."
   },
   "oeis-a071283": {
    "date": "2026-11-27",
