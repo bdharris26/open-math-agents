@@ -258,6 +258,23 @@ def report(n, *, created, updated=None, comments=1, finding="The formal statemen
     return i
 
 
+class LeadingBOM(Base):
+    def test_form_heading(self):
+        form = report(7, created=NOW)["body"]
+        self.assertEqual(rv.target(rv.sections("\ufeff" + form)), rv.target(rv.sections(form)))
+
+    def test_only_a_bom_at_the_start_of_a_comment_is_ignored(self):
+        bodies = ["\ufeff/confirm checked", "\ufeff/object.", "\ufeff> /confirm", "\ufeff`/object`",
+                  "text\n\ufeff/confirm", "\u200b/object", "\ufeff\ufeff/confirm"]
+        comments = [{"body": b, "user": {"login": f"u{k}", "type": "User"}} for k, b in enumerate(bodies)]
+        r = report(7, created=NOW, comments=len(comments))
+        with mock.patch.object(rv, "comments_of", return_value=comments), mock.patch.object(rv, "comment"), \
+                mock.patch.object(rv.pv, "qualifies", return_value=(True, "contributor")) as qualifies:
+            rv.process(r, {"p-7"}, {})
+        self.assertEqual(qualifies.call_args_list, [mock.call("u0", strict=True), mock.call("u1", strict=False)])
+        self.assertEqual((r["_votes"]["c"], r["_votes"]["b"]), (1, 1))
+
+
 class GitHub:
     """A mocked API for whole passes through the real process(): listing, comments, contents, the Git Data API
     (main is a commit counter; `files` holds the JSON files at main), writes. `race` ref updates fail as if main had

@@ -174,7 +174,7 @@ URL = re.compile(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:/[^\s<>\"'()\[\]`]*)?"
 def sections(body):
     """GitHub issue forms render as '### Label' followed by the answer."""
     out, cur = {}, None
-    for line in (body or "").splitlines():
+    for line in (body or "").removeprefix("\ufeff").splitlines():
         m = re.match(r"^###\s+(.*\S)\s*$", line)
         if m:
             cur = m.group(1).strip().lower()
@@ -740,7 +740,7 @@ def process(issue, ids, reviewed):
         u = c.get("user") or {}
         if u.get("type") != "User":
             continue
-        for line in (c.get("body") or "").splitlines():
+        for line in (c.get("body") or "").removeprefix("\ufeff").splitlines():
             # first word, so "/confirm checked the statement" counts; a quote ("> /confirm") or code does not
             t = (line.strip().lower().split() or [""])[0].rstrip(".,:;")
             if t in ("/confirm", "/object"):
