@@ -303,6 +303,25 @@ theorem OMA.solution (F : Fin 3 → Nat) : F 0 = F 0 + 0 := OMA.P3.main F
         for kept in ("n≠17", "Nat.add_assoc", "Fin_→Nat".replace("_", "r")):
             self.assertIn(kept, canon)
 
+    def test_internal_identifier_punctuation_keeps_reachable_helper(self):
+        src = """\
+import Init
+private theorem zero_add_aux (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => exact congrArg Nat.succ ih
+
+theorem OMA.solution : type_of% @Nat.zero_add := zero_add_aux
+"""
+        expected = prooflen.canonicalize(src)
+        self.assertIn("congrArg", expected)
+        direct = "import Init\ntheorem OMA.solution : type_of% @Nat.zero_add := fun n => Nat.add_comm 0 n\n"
+        for mark in "'!?":
+            with self.subTest(mark=mark):
+                old = prooflen.canonicalize(src.replace("zero_add_aux", f"zero_add{mark}_aux"))
+                self.assertEqual(old, expected)
+                self.assertTrue(prooflen.shorter(len(old), len(prooflen.canonicalize(direct))))
+
     def test_header_preservation(self):
         old_src = """\
 import Mathlib

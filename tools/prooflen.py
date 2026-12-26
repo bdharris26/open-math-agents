@@ -398,7 +398,8 @@ _PASSIVE_ROOT_KEYWORDS = frozenset({
     "set_option", "universe", "variable", "export",
 })
 _HEADER_RE = re.compile(r"^\s*(--\s*(?:Credit|Source):.*)$", re.IGNORECASE)
-_IDENT_PART = r"(?:«[^»]*»|[^\s()\[\]{}⟨⟩.,:;:=+*/\\|^&%$#@!?~`'\"<>≤≥≠∧∨¬↔→←↦⊢⊤⊥∀∃∑∏∫·•∘×÷±∓∈∉⊆⊂⊇⊃∩∪∅∣∤‖⌊⌋⌈⌉]+['!?]*)"
+# Like references, declaration names can contain ', ! and ? after the first character, not just at the end.
+_IDENT_PART = r"(?:«[^»]*»|(?!['!?])[^\s()\[\]{}⟨⟩.,:;:=+*/\\|^&%$#@~`\"<>≤≥≠∧∨¬↔→←↦⊢⊤⊥∀∃∑∏∫·•∘×÷±∓∈∉⊆⊂⊇⊃∩∪∅∣∤‖⌊⌋⌈⌉]+)"
 # Identifier chains as Lean reads them inside any symbol run (↥cusp, -h, <-lR, ⟨foo, x.helper): a piece starts with a
 # letter or _ (or is «quoted») and goes on with letters, digits, _, ', !, ? and subscripts
 _ID_PIECE = r"(?:«[^»]*»|[^\W\d][\w'!?\u2080-\u209c\u1d62-\u1d6a]*)"
